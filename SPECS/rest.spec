@@ -1,12 +1,12 @@
 Name:          rest
-Version:       0.7.90
-Release:       7%{?dist}
+Version:       0.7.92
+Release:       1%{?dist}
 Summary:       A library for access to RESTful web services
 
 Group:         System Environment/Libraries
 License:       LGPLv2
 URL:           http://www.gnome.org
-Source0:       ftp://ftp.gnome.org/pub/gnome/sources/%{name}/0.7/%{name}-%{version}.tar.xz
+Source0:       http://download.gnome.org/sources/%{name}/0.7/%{name}-%{version}.tar.xz
 Patch0:        rest-fixdso.patch
 
 BuildRequires: glib2-devel
@@ -77,6 +77,10 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_datadir}/gir-1.0/RestExtras-0.7.gir
 
 %changelog
+* Mon Sep  8 2014 Debarshi Ray <rishi@fedoraproject.org> - 0.7.92-1
+- Update to 0.7.92
+Resolves: #1136793
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.7.90-7
 - Mass rebuild 2014-01-24
 
