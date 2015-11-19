@@ -1,6 +1,6 @@
 Name:          rest
 Version:       0.7.92
-Release:       1%{?dist}
+Release:       3%{?dist}
 Summary:       A library for access to RESTful web services
 
 Group:         System Environment/Libraries
@@ -8,6 +8,8 @@ License:       LGPLv2
 URL:           http://www.gnome.org
 Source0:       http://download.gnome.org/sources/%{name}/0.7/%{name}-%{version}.tar.xz
 Patch0:        rest-fixdso.patch
+Patch1:        0001-oauth-Add-missing-include.patch
+Patch2:        0001-tests-proxy-continuous-Server-chunks-can-be-differen.patch
 
 BuildRequires: glib2-devel
 BuildRequires: gobject-introspection-devel
@@ -39,6 +41,8 @@ Files for development with %{name}.
 %prep
 %setup -q
 %patch0 -p1 -b .fixdso
+%patch1 -p1 -b .missinginclude
+%patch2 -p1 -b .proxycontinuous
 
 %build
 autoreconf -vif
@@ -77,6 +81,14 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_datadir}/gir-1.0/RestExtras-0.7.gir
 
 %changelog
+* Thu Sep 17 2015 Debarshi Ray <rishi@fedoraproject.org> - 0.7.92-3
+- Fix tests/proxy-continuous
+Resolves: #1250935
+
+* Mon Apr 27 2015 Debarshi Ray <rishi@fedoraproject.org> - 0.7.92-2
+- Fix memory error due to implicit declaration of rest_proxy_call_get_url
+Resolves: #1183982
+
 * Mon Sep  8 2014 Debarshi Ray <rishi@fedoraproject.org> - 0.7.92-1
 - Update to 0.7.92
 Resolves: #1136793
